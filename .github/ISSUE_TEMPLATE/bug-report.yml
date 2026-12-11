@@ -1,0 +1,30 @@
+name: Hata / Kalite Bildirimi (Bug Report)
+description: Mevcut bir becerideki yanlış yönlendirme, kırık link veya otomasyon hatasını bildirin.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Güvenlik Notu:** Eğer bir beceride gizli yönlendirme (prompt injection) veya zararlı kod fark ettiyseniz
+        lütfen herkese açık Issue açmayın; GitHub **Security → Advisories → Report a vulnerability** yolunu kullanın.
+  - type: input
+    id: affected_skill
+    attributes:
+      label: Etkilenen Beceri veya Dosya
+      placeholder: "ornek: skills/ml-eda-checklist/SKILL.md"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Hata Açıklaması ve Beklenen Davranış
+    validations:
+      required: true
+  - type: input
+    id: agent_env
+    attributes:
+      label: Test Edilen Ajan / Ortam (opsiyonel)
+      placeholder: "ornek: Claude Code, Antigravity, Cursor, Codex CLI"
+    validations:
+      required: false

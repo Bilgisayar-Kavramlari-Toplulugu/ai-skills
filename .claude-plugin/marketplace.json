@@ -1,0 +1,60 @@
+{
+  "name": "bkt-ai-skills",
+  "owner": {
+    "name": "bkt-ai-community"
+  },
+  "metadata": {
+    "description": "Bilgisayar Kavramları Topluluğu Yapay Zeka Grubu kategori bazlı Claude Code beceri paketleri.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "bkt-ai-skills-all",
+      "description": "Tüm aktif BKT AI becerilerini tek paket olarak kurar.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ml-eda-checklist",
+        "./skills/ml-model-benchmark",
+        "./skills/paper-summarizer-tr",
+        "./skills/skill-creator-bkt"
+      ]
+    },
+    {
+      "name": "bkt-data-science",
+      "description": "Veri Bilimi & Analitik: EDA, veri temizleme, istatistiksel testler, görselleştirme, SQL ve zaman serisi",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ml-eda-checklist"
+      ]
+    },
+    {
+      "name": "bkt-machine-learning",
+      "description": "Makine Öğrenmesi & Derin Öğrenme: Model kıyaslama, özellik mühendisliği, sınıf dengesizliği, PyTorch ve HPO",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ml-model-benchmark"
+      ]
+    },
+    {
+      "name": "bkt-research-and-academic",
+      "description": "Akademik Araştırma & Makale: Literatür taraması, yapılandırılmış makale özeti, tekrarlanabilirlik ve LaTeX",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/paper-summarizer-tr"
+      ]
+    },
+    {
+      "name": "bkt-meta-skills",
+      "description": "Meta-Skills & Ajan Mühendisliği: SKILL.md üretimi, AGENTS.md oluşturma, sistem promptu ve değerlendirme rubriği",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-creator-bkt"
+      ]
+    }
+  ]
+}

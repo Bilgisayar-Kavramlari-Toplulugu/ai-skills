@@ -1,0 +1,33 @@
+name: Close Stale PRs and Issues
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-pr-stale: 21
+          days-before-pr-close: 7
+          days-before-issue-stale: 45
+          days-before-issue-close: 14
+          exempt-issue-labels: "pinned,good-first-skill,approved-for-pr"
+          exempt-pr-labels: "pinned,catalog-sync"
+          stale-pr-message: >
+            Bu PR 21 gündür güncellenmediği için beklemede (stale) olarak işaretlendi.
+            Geri bildirimleri uygulayıp devam etmek isterseniz 7 gün içinde yanıt verebilirsiniz.
+          close-pr-message: >
+            Bu PR ek güncelleme gelmediği için otomatik olarak kapatıldı.
+            Hazır olduğunuzda yeniden açabilirsiniz.
+          stale-issue-message: >
+            Bu Issue 45 gündür hareketsiz olduğu için beklemede olarak işaretlendi.
+          close-issue-message: >
+            Bu Issue 14 gün daha hareketsiz kaldığı için kapatıldı.

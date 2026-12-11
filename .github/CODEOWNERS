@@ -1,0 +1,7 @@
+# CODEOWNERS — Varsayılan Bakımcı Ataması
+#
+# Not: GitHub Free planında CODEOWNERS yalnızca Public repolarda ve en az
+# 'Write' yetkisine sahip kullanıcı/takımlarla çalışır.
+# İleride kategori sorumluları eklediğinizde org takımını (@org/maintainers) ekleyebilirsiniz.
+
+* @kadir465

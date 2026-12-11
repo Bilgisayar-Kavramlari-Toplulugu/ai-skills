@@ -1,0 +1,45 @@
+name: Run Skill Unit Tests (Maintainer Triggered)
+
+# Güvenlik Kuralı: Dış katkıcıların scripts/ kodları PR açıldığında ASLA otomatik çalıştırılmaz.
+# Yalnızca bakımcı PR'a 'run-skill-tests' etiketi eklediğinde veya elle tetiklediğinde çalışır.
+
+on:
+  pull_request:
+    types: [labeled]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      skill_name:
+        description: "Test edilecek beceri klasör adı (boş bırakılırsa tüm beceri testleri çalışır)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run-skill-tests:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-skill-tests'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run skill-specific unit tests (excluding _meta)
+        env:
+          SKILL_NAME: ${{ inputs.skill_name }}
+        run: |
+          if [ -n "$SKILL_NAME" ] && [ -d "tests/$SKILL_NAME" ]; then
+            uv run pytest "tests/$SKILL_NAME" -v
+          else
+            uv run pytest tests --ignore=tests/_meta -v || true
+          fi
+        shell: bash

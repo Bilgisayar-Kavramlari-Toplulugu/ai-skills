@@ -1,0 +1,81 @@
+name: Yeni Beceri Önerisi (Skill Proposal)
+description: Yeni bir AI ajan becerisi (SKILL.md) eklemeden önce kapsam ve çakışma onayı alın.
+title: "[Skill Proposal]: "
+labels: ["skill-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `bkt-ai-skills` deposunda yeni beceriler **Issue-First** kuralıyla kabul edilir.
+        Lütfen PR açmadan önce bu formu doldurun ve bakımcının `approved-for-pr` etiketini vermesini bekleyin.
+  - type: input
+    id: skill_name
+    attributes:
+      label: Önerilen Beceri Adı (kebab-case)
+      description: Klasör adı ve frontmatter `name` alanı olarak kullanılacak küçük harfli ad.
+      placeholder: "ornek: fastapi-ml-serving"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategori (`metadata.category`)
+      options:
+        - data-science
+        - machine-learning
+        - llm-and-agents
+        - vision-and-audio
+        - mlops-and-data-eng
+        - research-and-academic
+        - software-and-devtools
+        - meta-skills
+        - hackathon-and-community
+        - domain-ai
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Beceri Dili (`metadata.language`)
+      options:
+        - tr
+        - en
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Çözdüğü Somut Problem ve İş Akışı
+      description: Tek paragraflık genel bir prompt yerine ajan için hangi tekrarlanabilir adımları/kararları standartlaştıracağını açıklayın.
+    validations:
+      required: true
+  - type: textarea
+    id: triggers
+    attributes:
+      label: Örnek Tetikleme İstemleri (2 "tetiklenmeli" + 1 "tetiklenmemeli")
+      placeholder: |
+        Tetiklenmeli 1: ...
+        Tetiklenmeli 2: ...
+        Tetiklenmemeli: ...
+    validations:
+      required: true
+  - type: dropdown
+    id: has_scripts
+    attributes:
+      label: "`scripts/` altında çalıştırılabilir kod içerecek mi?"
+      description: Evet seçilirse `tests/<skill-name>/` altında birim testi yazılması zorunludur.
+      options:
+        - Hayır (Saf Markdown / Referans)
+        - Evet (Python/Shell yardımcı betik içerir)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Ön Kontrol Listesi
+      options:
+        - label: Mevcut katalogda aynı işi yapan bir beceri olmadığını kontrol ettim.
+          required: true
+        - label: İçeriğin özgün olacağını ve MIT lisansı ile uyumlu olduğunu onaylıyorum.
+          required: true

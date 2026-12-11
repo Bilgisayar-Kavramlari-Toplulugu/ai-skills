@@ -1,0 +1,11 @@
+{
+  "name": "bkt-ai-skills",
+  "version": "0.1.0",
+  "description": "Bilgisayar Kavramlari Toplulugu Yapay Zeka Grubu acik kaynak AI ajan becerileri (Agent Skills) koleksiyonu.",
+  "license": "MIT",
+  "author": {
+    "name": "Bilgisayar Kavramlari Topluluğu Yapay Zeka Grubu"
+  },
+  "repository": "https://github.com/bkt-ai-community/bkt-ai-skills",
+  "skills": "./skills"
+}
