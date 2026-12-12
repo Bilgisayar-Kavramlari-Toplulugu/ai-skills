@@ -65,7 +65,7 @@ def test_update_catalog_warns_when_bot_token_missing() -> None:
     warning_steps = [
         step
         for step in _iter_steps(wf)
-        if "CATALOG_BOT_TOKEN" in str(step.get("if", ""))
+        if "CATALOG_BOT_TOKEN" in str(step.get("env", {}))
         and isinstance(step.get("run"), str)
         and "GITHUB_STEP_SUMMARY" in step["run"]
     ]
@@ -74,6 +74,23 @@ def test_update_catalog_warns_when_bot_token_missing() -> None:
     assert "::warning::" in run_script
     assert "Bot PR check'leri tetiklenmeyecek" in run_script
     assert "exit 1" not in run_script
+
+
+def test_workflows_never_reference_secrets_in_if() -> None:
+    """GitHub Actions rejects secrets.* inside job/step 'if:' expressions."""
+    for path in sorted(WORKFLOWS_DIR.glob("*.yml")):
+        wf = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for job_id, job in (wf.get("jobs") or {}).items():
+            if not isinstance(job, dict):
+                continue
+            assert "secrets." not in str(job.get("if", "")), (
+                f"{path.name}: job '{job_id}' references secrets.* inside 'if:'"
+            )
+            for step in job.get("steps", []):
+                if isinstance(step, dict):
+                    assert "secrets." not in str(step.get("if", "")), (
+                        f"{path.name}: step '{step.get('name')}' references secrets.* inside 'if:'"
+                    )
 
 
 def test_run_skill_scripts_fails_when_requested_skill_test_dir_missing() -> None:

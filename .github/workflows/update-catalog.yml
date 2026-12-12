@@ -30,15 +30,18 @@ jobs:
         run: uv sync --locked
 
       - name: Warn if CATALOG_BOT_TOKEN is missing
-        if: ${{ secrets.CATALOG_BOT_TOKEN == '' }}
+        env:
+          HAS_BOT_TOKEN: ${{ secrets.CATALOG_BOT_TOKEN != '' }}
         run: |
-          echo "::warning::CATALOG_BOT_TOKEN tanimli degil; Bot PR check'leri tetiklenmeyecek."
-          {
-            echo "### Uyari: CATALOG_BOT_TOKEN Tanimli Degil"
-            echo ""
-            echo "Bot PR check'leri tetiklenmeyecek (varsayilan \`GITHUB_TOKEN\` diger workflow'lari baslatmaz)."
-            echo "Zorunlu status check'lerin otomatik calismasi icin repo secret olarak \`CATALOG_BOT_TOKEN\` tanimlayin."
-          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$HAS_BOT_TOKEN" != "true" ]; then
+            echo "::warning::CATALOG_BOT_TOKEN tanimli degil; Bot PR check'leri tetiklenmeyecek."
+            {
+              echo "### Uyari: CATALOG_BOT_TOKEN Tanimli Degil"
+              echo ""
+              echo "Bot PR check'leri tetiklenmeyecek (varsayilan \`GITHUB_TOKEN\` diger workflow'lari baslatmaz)."
+              echo "Zorunlu status check'lerin otomatik calismasi icin repo secret olarak \`CATALOG_BOT_TOKEN\` tanimlayin."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
         shell: bash
 
       - name: Regenerate catalog, README, and marketplace.json
