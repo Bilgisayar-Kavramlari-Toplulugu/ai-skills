@@ -254,8 +254,11 @@ wheels = [
 
 [[package]]
 name = "bkt-ai-skills"
-version = "0.1.0"
+version = "0.2.0"
 source = { virtual = "." }
+dependencies = [
+    { name = "pyyaml" },
+]
 
 [package.optional-dependencies]
 security = [
@@ -265,19 +268,20 @@ security = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
-    { name = "pyyaml" },
     { name = "ruff" },
     { name = "skills-ref" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "cisco-ai-skill-scanner", marker = "extra == 'security'" }]
+requires-dist = [
+    { name = "cisco-ai-skill-scanner", marker = "extra == 'security'", specifier = "==2.3.3" },
+    { name = "pyyaml", specifier = ">=6.0" },
+]
 provides-extras = ["security"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=8.0" },
-    { name = "pyyaml", specifier = ">=6.0" },
     { name = "ruff", specifier = ">=0.6" },
     { name = "skills-ref", git = "https://github.com/agentskills/agentskills.git?subdirectory=skills-ref" },
 ]

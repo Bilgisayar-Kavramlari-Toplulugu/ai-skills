@@ -12,13 +12,23 @@ from typing import Any
 import yaml
 
 try:
-    from scripts.categories import CATEGORIES, CATEGORY_MAP, CategoryDef
+    from scripts.categories import (
+        CATEGORIES,
+        CATEGORY_MAP,
+        REPO_NAME,
+        REPO_OWNER,
+        CategoryDef,
+    )
 except ModuleNotFoundError:  # pragma: no cover - direct script execution fallback
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from scripts.categories import CATEGORIES, CATEGORY_MAP, CategoryDef
+    from scripts.categories import (
+        CATEGORIES,
+        CATEGORY_MAP,
+        REPO_NAME,
+        REPO_OWNER,
+        CategoryDef,
+    )
 
-REPO_OWNER = "bkt-ai-community"
-REPO_NAME = "bkt-ai-skills"
 CATALOG_START_MARKER = "<!-- CATALOG:START -->"
 CATALOG_END_MARKER = "<!-- CATALOG:END -->"
 
@@ -75,6 +85,18 @@ def parse_frontmatter(skill_md_path: Path) -> dict[str, Any]:
 def _escape_md_cell(value: str) -> str:
     """Escape pipe characters and collapse newlines for Markdown table cells."""
     return " ".join(value.replace("|", "\\|").splitlines()).strip()
+
+
+def truncate_summary(description: str, max_len: int = 140) -> str:
+    """Truncate a skill description to its first sentence or max_len characters."""
+    cleaned = _escape_md_cell(description)
+    if not cleaned:
+        return "-"
+    first_sentence = cleaned.split(". ", 1)[0].strip()
+    if len(first_sentence) <= max_len:
+        return first_sentence if first_sentence.endswith(".") else f"{first_sentence}."
+    cutoff = cleaned[: max_len - 3].rsplit(" ", 1)[0].rstrip(".,;:")
+    return f"{cutoff}..."
 
 
 def load_skills(repo_root: Path) -> list[SkillEntry]:
@@ -150,8 +172,11 @@ def render_category_page(category: CategoryDef, skills: list[SkillEntry]) -> str
             [
                 "Bu kategoride henüz onaylı bir beceri bulunmuyor.",
                 "",
-                "İlk katkıyı yapmak ister misin? [Yeni Skill Önerisi]"
-                "(../.github/ISSUE_TEMPLATE/skill-proposal.yml) açarak başlayabilirsin.",
+                "İlk katkıyı yapmak ister misin? [Yol Haritası](../docs/ROADMAP.md) "
+                "veya [Yeni Skill Önerisi]"
+                f"(https://github.com/{REPO_OWNER}/{REPO_NAME}/issues/new"
+                "?template=skill-proposal.yml) "
+                "ile başlayabilirsin.",
                 "",
             ]
         )
@@ -189,23 +214,74 @@ def render_category_page(category: CategoryDef, skills: list[SkillEntry]) -> str
 
 
 def render_readme_catalog_block(skills_by_cat: dict[str, list[SkillEntry]]) -> str:
-    """Render the auto-generated category summary block for README.md."""
-    total_active = sum(
-        1 for cat_skills in skills_by_cat.values() for s in cat_skills if s.status == "active"
+    """Render the auto-generated skills and populated categories block for README.md."""
+    all_active = sorted(
+        (s for cat_skills in skills_by_cat.values() for s in cat_skills if s.status == "active"),
+        key=lambda s: (s.category, s.name),
     )
-    lines: list[str] = [
-        CATALOG_START_MARKER,
-        f"**Toplam Aktif Beceri:** {total_active} · **Kategori Sayısı:** {len(CATEGORIES)}",
-        "",
-        "| Kategori | Aktif Beceri | Kapsam |",
-        "|---|---:|---|",
+    populated_cats = [
+        cat
+        for cat in CATEGORIES
+        if any(s.status == "active" for s in skills_by_cat.get(cat.id, []))
+    ]
+    empty_cats = [
+        cat
+        for cat in CATEGORIES
+        if not any(s.status == "active" for s in skills_by_cat.get(cat.id, []))
     ]
 
-    for cat in CATEGORIES:
-        cat_skills = skills_by_cat.get(cat.id, [])
-        active_count = sum(1 for s in cat_skills if s.status == "active")
+    lines: list[str] = [
+        CATALOG_START_MARKER,
+        f"![Aktif Beceri](https://img.shields.io/badge/aktif_beceri-{len(all_active)}-2563eb) "
+        f"**Toplam Aktif Beceri:** {len(all_active)} · "
+        f"**Dolu Kategori:** {len(populated_cats)} / {len(CATEGORIES)}",
+        "",
+        "### Mevcut Beceriler",
+        "",
+        "| Beceri | Kategori | Dil | Olgunluk | Özet | Kurulum |",
+        "|---|---|---|---|---|---|",
+    ]
+
+    for skill in all_active:
+        cat_title = CATEGORY_MAP[skill.category].title_tr
+        skill_link = f"[`{skill.name}`](./skills/{skill.name}/SKILL.md)"
+        cat_link = f"[{cat_title}](./catalog/{skill.category}.md)"
+        lang = LANGUAGE_LABELS.get(skill.language, skill.language.upper())
+        maturity = MATURITY_LABELS.get(skill.maturity, f"`{skill.maturity}`")
+        summary = truncate_summary(skill.description)
+        install_cmd = f"`npx skills add {REPO_OWNER}/{REPO_NAME} --skill {skill.name}`"
+        lines.append(
+            f"| {skill_link} | {cat_link} | {lang} | {maturity} | {summary} | {install_cmd} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "### Aktif Kategoriler",
+            "",
+            "| Kategori | Aktif Beceri | Kapsam |",
+            "|---|---:|---|",
+        ]
+    )
+
+    for cat in populated_cats:
+        active_count = sum(1 for s in skills_by_cat.get(cat.id, []) if s.status == "active")
         cat_link = f"[{cat.title_tr}](./catalog/{cat.id}.md)"
         lines.append(f"| {cat_link} | {active_count} | {_escape_md_cell(cat.description_tr)} |")
+
+    if empty_cats:
+        roadmap_links = ", ".join(
+            f"[{cat.title_tr}](./catalog/{cat.id}.md)" for cat in empty_cats
+        )
+        lines.extend(
+            [
+                "",
+                "### Yol Haritası (Katkıya Açık Kategoriler)",
+                "",
+                f"Henüz beceri eklenmemiş alanlar ve planlanan beceri adayları için "
+                f"[Yol Haritası](./docs/ROADMAP.md) belgesine göz atın: {roadmap_links}.",
+            ]
+        )
 
     lines.append(CATALOG_END_MARKER)
     return "\n".join(lines)

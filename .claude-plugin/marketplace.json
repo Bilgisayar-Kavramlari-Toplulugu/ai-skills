@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Bilgisayar Kavramları Topluluğu Yapay Zeka Grubu kategori bazlı Claude Code beceri paketleri.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
@@ -14,10 +14,13 @@
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/hackathon-24h-mvp-kit",
         "./skills/ml-eda-checklist",
         "./skills/ml-model-benchmark",
         "./skills/paper-summarizer-tr",
-        "./skills/skill-creator-bkt"
+        "./skills/rag-eval-checklist",
+        "./skills/skill-creator-bkt",
+        "./skills/uv-ruff-pytest-starter"
       ]
     },
     {
@@ -39,6 +42,15 @@
       ]
     },
     {
+      "name": "bkt-llm-and-agents",
+      "description": "LLM, RAG & AI Ajanları: RAG değerlendirme, vektör DB, ajan mimarisi, MCP sunucu yazımı ve Türkçe NLP",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rag-eval-checklist"
+      ]
+    },
+    {
       "name": "bkt-research-and-academic",
       "description": "Akademik Araştırma & Makale: Literatür taraması, yapılandırılmış makale özeti, tekrarlanabilirlik ve LaTeX",
       "source": "./",
@@ -48,12 +60,30 @@
       ]
     },
     {
+      "name": "bkt-software-and-devtools",
+      "description": "Yazılım Geliştirme & AI Araçları: Python proje kurulumu (uv/ruff/pytest), Git/PR inceleme, dokümantasyon ve API",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/uv-ruff-pytest-starter"
+      ]
+    },
+    {
       "name": "bkt-meta-skills",
       "description": "Meta-Skills & Ajan Mühendisliği: SKILL.md üretimi, AGENTS.md oluşturma, sistem promptu ve değerlendirme rubriği",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/skill-creator-bkt"
+      ]
+    },
+    {
+      "name": "bkt-hackathon-and-community",
+      "description": "Hackathon, Kariyer & Topluluk: 24 saatlik AI MVP kiti, demo/pitch hazırlığı, teknik yazı ve mülakat koçluğu",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/hackathon-24h-mvp-kit"
       ]
     }
   ]

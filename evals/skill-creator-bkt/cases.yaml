@@ -1,0 +1,17 @@
+skill: skill-creator-bkt
+cases:
+  - id: trigger-convert-notes
+    prompt: "Elimdeki SQL inceleme notlarını bkt-ai-skills standardına uygun yeni bir SKILL.md ve evals dosyasına dönüştür."
+    should_trigger: true
+    expect_contains:
+      - "metadata"
+      - "evals"
+  - id: trigger-review-pr-draft
+    prompt: "Yeni açacağım beceri PR'ı için frontmatter şemasını ve zorunlu bölümleri kontrol et."
+    should_trigger: true
+    expect_contains:
+      - "skills-ref"
+      - "Örnek Test İstemleri"
+  - id: no-trigger-pytorch-lr
+    prompt: "PyTorch modelindeki learning rate scheduler kodunu optimize et."
+    should_trigger: false

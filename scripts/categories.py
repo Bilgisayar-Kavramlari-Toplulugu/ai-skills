@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+REPO_OWNER = "bkt-ai-community"
+REPO_NAME = "bkt-ai-skills"
+
 
 @dataclass(frozen=True)
 class CategoryDef:

@@ -1,3 +1,6 @@
+@./AGENTS.md
+
 # GEMINI.md
 
-Bu depodaki tüm mimari kurallar, `SKILL.md` standartları ve zorunlu doğrulama komutları için [AGENTS.md](./AGENTS.md) dosyasını okuyun ve birebir uygulayın.
+Gemini CLI ve Antigravity oturumlarında `@./AGENTS.md` içe aktarması ile tüm depo anayasası geçerlidir.
+Değişiklik sonrası `uv run python scripts/build_catalog.py --check`, `uv run ruff check scripts tests` ve `uv run pytest tests -v` çalıştırmadan görevi tamamlamayın.

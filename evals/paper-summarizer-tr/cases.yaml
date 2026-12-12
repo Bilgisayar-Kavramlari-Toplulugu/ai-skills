@@ -1,0 +1,17 @@
+skill: paper-summarizer-tr
+cases:
+  - id: trigger-arxiv-tr
+    prompt: "Şu arXiv makalesinin yöntemini, deney sonuçlarını ve kısıtlarını Türkçe olarak özetle."
+    should_trigger: true
+    expect_contains:
+      - "Kaynak"
+      - "Tekrarlanabilirlik"
+  - id: trigger-multi-paper-compare
+    prompt: "Elimdeki 3 RAG makalesini aynı şablonla analiz edip tek tabloda karşılaştır."
+    should_trigger: true
+    expect_contains:
+      - "Karşılaştırma"
+      - "Kısıt"
+  - id: no-trigger-cors
+    prompt: "FastAPI uygulamamdaki CORS hatasını düzelt."
+    should_trigger: false

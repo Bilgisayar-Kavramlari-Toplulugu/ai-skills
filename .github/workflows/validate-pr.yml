@@ -2,9 +2,14 @@ name: Validate PR & Main
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
     branches: [main]
   push:
     branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -16,92 +21,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository with base history
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - name: Check changed files scope
+      - name: Check changed files against allowlist
         env:
           BASE_REF: ${{ github.base_ref }}
           IS_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
-        run: |
-          python3 - <<'PY'
-          import os
-          import subprocess
-          import sys
-
-          base_ref = os.environ["BASE_REF"]
-          is_fork = os.environ["IS_FORK"].lower() == "true"
-          labels = {lbl.strip() for lbl in os.environ.get("LABELS", "").split(",") if lbl.strip()}
-
-          subprocess.run(["git", "fetch", "origin", base_ref], check=True)
-          out = subprocess.check_output(
-              ["git", "diff", "--name-only", f"origin/{base_ref}...HEAD"],
-              text=True,
-          )
-          changed = [line.strip() for line in out.splitlines() if line.strip()]
-          print("Changed files:", changed)
-
-          protected_prefixes = (
-              ".github/",
-              "scripts/",
-              "tests/_meta/",
-              ".claude-plugin/plugin.json",
-          )
-          protected_exact = {
-              "plugin.json",
-              "pyproject.toml",
-              "AGENTS.md",
-              "CLAUDE.md",
-              "GEMINI.md",
-          }
-
-          touched_protected = [
-              p for p in changed
-              if p in protected_exact or p.startswith(protected_prefixes)
-          ]
-          skill_dirs = {
-              p.split("/")[1]
-              for p in changed
-              if p.startswith("skills/") and len(p.split("/")) >= 2
-          }
-
-          errors = []
-          if touched_protected and (is_fork or "maintainer-core" not in labels):
-              errors.append(
-                  "Protected core paths modified without maintainer authorization "
-                  f"('maintainer-core' label): {touched_protected}"
-              )
-
-          if len(skill_dirs) > 1 and "multi-skill-ok" not in labels:
-              errors.append(
-                  "A PR may modify at most 1 skill directory (unless labeled 'multi-skill-ok'): "
-                  f"{sorted(skill_dirs)}"
-              )
-
-          if errors:
-              for err in errors:
-                  print(f"ERROR: {err}", file=sys.stderr)
-              sys.exit(1)
-
-          print("Scope check passed.")
-          PY
+        run: python3 scripts/check_pr_scope.py --base-ref "$BASE_REF" --labels "$LABELS" --is-fork "$IS_FORK"
 
   meta-and-quality:
     name: Meta, Spec, Quality & Security Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Lint scripts and meta tests
         run: uv run ruff check scripts tests/_meta
@@ -109,24 +53,34 @@ jobs:
       - name: Run meta, quality, and static security test suite
         run: uv run pytest tests/_meta -v
 
-      - name: Dry-run catalog generator
+      - name: Dry-run catalog generator (all PRs and pushes)
         run: uv run python scripts/build_catalog.py --dry-run
+
+      - name: Verify catalog files are synced (catalog-sync / maintainer-core PRs)
+        if: |
+          github.event_name == 'pull_request' &&
+          (contains(github.event.pull_request.labels.*.name, 'catalog-sync') ||
+           contains(github.event.pull_request.labels.*.name, 'maintainer-core'))
+        run: uv run python scripts/build_catalog.py --check
 
   skill-security-scan:
     name: Skill Security Scanner
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
 
       - name: Scan skills directory with cisco-ai-skill-scanner
         run: |
-          uvx --from cisco-ai-skill-scanner skill-scanner scan-all skills/ \
+          uvx --from cisco-ai-skill-scanner==2.3.3 skill-scanner scan-all skills/ \
             --recursive --check-overlap --use-behavioral --use-trigger \
             --fail-on-findings --format summary --format sarif \
             --output-sarif skill-scanner.sarif
@@ -134,8 +88,7 @@ jobs:
 
       - name: Upload SARIF report (non-fork only)
         if: always() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         with:
           sarif_file: skill-scanner.sarif
           category: cisco-ai-skill-scanner
-        continue-on-error: true

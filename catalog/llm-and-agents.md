@@ -1,12 +1,18 @@
 # LLM, RAG & AI Ajanları
 
-> **Kategori ID:** `llm-and-agents` · **Aktif Beceri:** 0 · **Paket:** `bkt-llm-and-agents`
+> **Kategori ID:** `llm-and-agents` · **Aktif Beceri:** 1 · **Paket:** `bkt-llm-and-agents`
 
 RAG değerlendirme, vektör DB, ajan mimarisi, MCP sunucu yazımı ve Türkçe NLP.
 
-Bu kategoride henüz onaylı bir beceri bulunmuyor.
+| Beceri | Dil | Olgunluk | Durum | Etiketler | Açıklama |
+|---|---|---|---|---|---|
+| [`rag-eval-checklist`](../skills/rag-eval-checklist/SKILL.md) | EN | `community` | `active` | `rag`, `evaluation`, `retrieval`, `groundedness` | End-to-end RAG evaluation checklist separating retrieval metrics from generation faithfulness, golden dataset curation, and hallucination error sampling. Use when evaluating a RAG pipeline, comparing chunking or embedding changes, or debugging groundedness failures. |
 
-İlk katkıyı yapmak ister misin? [Yeni Skill Önerisi](../.github/ISSUE_TEMPLATE/skill-proposal.yml) açarak başlayabilirsin.
+## Hızlı Tekil Kurulum
+
+```bash
+npx skills add bkt-ai-community/bkt-ai-skills --skill rag-eval-checklist
+```
 
 ---
 

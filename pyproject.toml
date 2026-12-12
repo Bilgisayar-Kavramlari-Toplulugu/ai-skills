@@ -1,21 +1,22 @@
 [project]
 name = "bkt-ai-skills"
-version = "0.1.0"
-description = "Bilgisayar Kavramlari Toplulugu Yapay Zeka Grubu acik kaynak AI ajan becerileri (Agent Skills) deposu."
+version = "0.2.0"
+description = "Bilgisayar Kavramları Topluluğu Yapay Zeka Grubu açık kaynak AI ajan becerileri (Agent Skills) koleksiyonu."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = []
+dependencies = [
+    "pyyaml>=6.0",
+]
 
 [project.optional-dependencies]
 security = [
-    "cisco-ai-skill-scanner",
+    "cisco-ai-skill-scanner==2.3.3",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.0",
-    "pyyaml>=6.0",
     "ruff>=0.6",
     "skills-ref",
 ]

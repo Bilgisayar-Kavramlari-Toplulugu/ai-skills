@@ -1,0 +1,18 @@
+skill: uv-ruff-pytest-starter
+cases:
+  - id: trigger-new-cli
+    prompt: "Bootstrap a new Python CLI project named data-audit using uv, src-layout, ruff, and pytest."
+    should_trigger: true
+    expect_contains:
+      - "pyproject.toml"
+      - "ruff"
+      - "uv.lock"
+  - id: trigger-migrate-legacy
+    prompt: "Migrate this legacy requirements.txt and setup.py repository to pyproject.toml with uv and ruff."
+    should_trigger: true
+    expect_contains:
+      - "dependency-groups"
+      - "pytest"
+  - id: no-trigger-eda
+    prompt: "Audit this tabular dataset for target leakage before training XGBoost."
+    should_trigger: false

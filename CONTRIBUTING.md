@@ -9,7 +9,9 @@ Bilgisayar Kavramları Topluluğu Yapay Zeka Grubu (`bkt-ai-skills`) açık kayn
 Bir ajan deposundaki her kurulu becerinin `name` ve `description` alanları, ajanın **her konuşma turunda bağlam penceresini (context window)** tüketir. Bu nedenle burada nicelik değil, gerçek iş akışı değeri esastır.
 
 ### Otomatik Reddedilen İçerikler (Auto-Decline)
+
 Aşağıdaki türde açılan öneriler ve PR'lar inceleme sırasına alınmadan reddedilir:
+
 1. **Tek paragraflık genel "ChatGPT ipucu" promptları**: Somut adımlar, karar kuralları, doğrulama veya çıktı formatı içermeyen yüzeysel talimatlar.
 2. **Mevcut becerilerle çakışan kopyalar**: Var olan bir becerinin yalnızca başlığı/dili değiştirilmiş yakın benzerleri (bunun yerine mevcut beceriyi geliştiren PR açın).
 3. **Reklam, link çöplüğü veya ürün tanıtımı**: Belirli bir ücretli hizmeti/ürünü pazarlamaya odaklı içerikler.
@@ -22,13 +24,15 @@ Aşağıdaki türde açılan öneriler ve PR'lar inceleme sırasına alınmadan 
 
 Yeni bir beceri eklemek için **önce Issue açmanız zorunludur** *(mevcut bir becerideki yazım hatası veya küçük hata düzeltmeleri için doğrudan PR açabilirsiniz)*:
 
-1. **Issue Açın**: [Yeni Skill Önerisi](.github/ISSUE_TEMPLATE/skill-proposal.yml) şablonunu doldurun.
-2. **Bakımcı Onayı Bekleyin**: Bakımcı ~30 saniyede kapsam ve çakışma kontrolü yapıp `approved-for-pr` etiketini verir.
+1. **Issue Açın**: [Yeni Skill Önerisi](https://github.com/bkt-ai-community/bkt-ai-skills/issues/new?template=skill-proposal.yml) şablonunu doldurun.
+2. **Bakımcı Onayı Bekleyin**: Bakımcı kapsam ve çakışma kontrolü yapıp uygunsa `approved-for-pr` etiketini verir.
 3. **Fork & Branch**: Repoyu fork'layın ve beceri adıyla dal açın (`git checkout -b feat/skill-adi`).
 4. **Şablonu Kopyalayın**: `template/skill-template/` klasörünü `skills/<skill-name>/` olarak kopyalayın.
    - **Önemli (Mimari A)**: Asla `skills/<kategori>/<skill-name>/` gibi iç içe kategori klasörü açmayın. Kategori yalnızca frontmatter içindeki `metadata.category` alanında belirtilir.
-5. **PR Başına Tek Beceri**: Dış katkıcı PR'ları tek seferde yalnızca **1 beceri** klasörüne dokunabilir; çekirdek dosyalara (`.github/`, `scripts/`, `tests/_meta/`, `plugin.json`, `pyproject.toml`) ve otomatik üretilen `catalog/`/`README.md` dosyalarına dokunmayın (merge sonrası bot otomatik günceller).
-6. **Yerel Testleri Çalıştırın & PR Açın**: Aşağıdaki kontrolleri geçtikten sonra PR şablonundaki test kanıtı bölümünü (2 tetiklenmeli + 1 tetiklenmemeli istem) doldurarak PR açın.
+5. **PR Başına Tek Beceri ve Rol Ayrımı**:
+   - **Dış Katkıcı (Fork PR)**: İzin listesi gereği yalnızca `skills/<skill-name>/`, `tests/<skill-name>/` ve `evals/<skill-name>/` klasörlerine dokunabilir. Çekirdek dosyalara ve otomatik üretilen `catalog/*.md` / `README.md` / `.claude-plugin/marketplace.json` dosyalarına dokunmayın (CI çakışmalarını önlemek için merge sonrası bot günceller).
+   - **Bakımcı / İç Ajan (`maintainer-core` / `catalog-sync`)**: Çekirdek değişikliklerde `scripts/build_catalog.py` betiğini çalıştırıp üretilen dosyaları da commit'ler.
+6. **Yerel Testleri Çalıştırın & PR Açın**: Aşağıdaki kontrolleri geçtikten sonra `evals/<skill-name>/cases.yaml` dosyasını ve PR şablonundaki test kanıtı bölümünü doldurarak PR açın.
 
 ---
 
@@ -76,9 +80,11 @@ metadata:
 ---
 ```
 
-- **Dil Kuralı (`metadata.language`)**: `"tr"` (Türkçe) veya `"en"` (İngilizce) olabilir.
-- **Satır Limiti**: `SKILL.md` **en fazla 500 satır** olmalıdır. Uzun kontrol listeleri, şemalar ve örnekler `references/` klasörüne taşınmalıdır.
-- **Betikler (`scripts/`)**: Eğer beceriniz `scripts/` içinde Python betiği içeriyorsa, `tests/<skill-name>/test_*.py` altında birim testi yazmak **zorunludur**.
+- **Dil ve Çeviri Çifti (`metadata.language`, `metadata.translation_of`)**: `language` alanı `"tr"` veya `"en"` olabilir. Eğer mevcut bir becerinin başka dilde çevirisini ekliyorsanız `translation_of: "<orijinal-beceri-adi>"` alanını ekleyin.
+- **Satır Limiti ve Zorunlu Bölümler**: `SKILL.md` **en fazla 500 satır** olmalıdır ve `Ne Zaman Kullanılır / Kapsam Dışı`, `Adım Adım İş Akışı`, `Çıktı Formatı`, `Örnek Test İstemleri` bölümlerini içermelidir.
+- **Betikler (`scripts/`) ve İkili Dosya Yasağı**: `skills/` içine asla `.png`/`.pdf` gibi ikili dosya veya `.sh`/`.js` betiği koymayın. Yalnızca Python (`.py`) betiklerine izin verilir ve `tests/<skill-name>/test_*.py` altında birim testi yazmak **zorunludur**.
+- **Emoji Yasağı**: Metinlerde emoji kullanılamaz (görünmez Unicode taraması reddeder).
+- **Olgunluk (`metadata.maturity`)**: Dış katkıcılar `community` veya `incubator` yazar; `verified` etiketi yalnızca bakımcı tarafından gerçek ajan gözlemiyle verilir (bkz. [`docs/MATURITY_LEVELS.md`](./docs/MATURITY_LEVELS.md)).
 
 ---
 
@@ -90,8 +96,9 @@ PR açmadan önce yerelde aşağıdaki komutları çalıştırın:
 # Geliştirme ve doğrulama ortamını kur (Python 3.11+ / uv)
 uv sync
 
-# Tüm meta, format, kopya ve güvenlik testlerini çalıştır
-uv run pytest tests/_meta -v
+# Lint ve tüm testleri çalıştır
+uv run ruff check scripts tests
+uv run pytest tests -v
 
 # Yeni veya düzenlediğiniz beceriyi resmi skills-ref ile doğrulayın
 uv run skills-ref validate skills/<skill-name>

@@ -1,0 +1,17 @@
+skill: ml-eda-checklist
+cases:
+  - id: trigger-tabular-csv
+    prompt: "Inspect this customers.csv tabular dataset for missing values, sentinel codes, and data leakage before we train a churn model."
+    should_trigger: true
+    expect_contains:
+      - "leakage"
+      - "split"
+  - id: trigger-high-auc-audit
+    prompt: "Our offline validation AUC is 0.99 on orders_parquet; audit the schema and split boundaries for target leakage."
+    should_trigger: true
+    expect_contains:
+      - "leakage"
+      - "GroupKFold"
+  - id: no-trigger-css
+    prompt: "Fix the responsive grid layout bug in our React CSS file."
+    should_trigger: false

@@ -8,7 +8,7 @@ Robotik/ROS2, oyun AI, Edge/IoT AI ve yeni niş alanlar (3+ beceride terfi).
 
 Bu kategoride henüz onaylı bir beceri bulunmuyor.
 
-İlk katkıyı yapmak ister misin? [Yeni Skill Önerisi](../.github/ISSUE_TEMPLATE/skill-proposal.yml) açarak başlayabilirsin.
+İlk katkıyı yapmak ister misin? [Yol Haritası](../docs/ROADMAP.md) veya [Yeni Skill Önerisi](https://github.com/bkt-ai-community/bkt-ai-skills/issues/new?template=skill-proposal.yml) ile başlayabilirsin.
 
 ---
 

@@ -1,0 +1,18 @@
+skill: rag-eval-checklist
+cases:
+  - id: trigger-rag-suite
+    prompt: "Design an evaluation suite for our company docs RAG pipeline to measure chunking changes and catch hallucinations."
+    should_trigger: true
+    expect_contains:
+      - "Context Recall"
+      - "Faithfulness"
+      - "unanswerable"
+  - id: trigger-rag-debug
+    prompt: "Our RAG chatbot cites wrong policy clauses; how should we separate retrieval recall from generation faithfulness?"
+    should_trigger: true
+    expect_contains:
+      - "Oracle"
+      - "retrieval-miss"
+  - id: no-trigger-python-setup
+    prompt: "Set up a pyproject.toml with ruff and pytest for my Python CLI."
+    should_trigger: false

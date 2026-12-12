@@ -6,7 +6,7 @@ Model kıyaslama, özellik mühendisliği, sınıf dengesizliği, PyTorch ve HPO
 
 | Beceri | Dil | Olgunluk | Durum | Etiketler | Açıklama |
 |---|---|---|---|---|---|
-| [`ml-model-benchmark`](../skills/ml-model-benchmark/SKILL.md) | EN | `verified` | `active` | `benchmark`, `cross-validation`, `model-selection`, `evaluation` | Fair and reproducible ML model benchmarking workflow for tabular and classical ML tasks. Use when comparing baseline vs candidate models, selecting cross-validation splits, avoiding metric traps, or reporting variance across folds. |
+| [`ml-model-benchmark`](../skills/ml-model-benchmark/SKILL.md) | EN | `community` | `active` | `benchmark`, `cross-validation`, `model-selection`, `evaluation` | Fair and reproducible ML model benchmarking workflow for tabular and classical ML tasks. Use when comparing baseline vs candidate models, selecting cross-validation splits, avoiding metric traps, or reporting variance across folds. |
 
 ## Hızlı Tekil Kurulum
 

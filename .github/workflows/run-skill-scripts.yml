@@ -14,6 +14,10 @@ on:
         required: false
         default: ""
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -23,23 +27,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Run skill-specific unit tests (excluding _meta)
         env:
           SKILL_NAME: ${{ inputs.skill_name }}
         run: |
-          if [ -n "$SKILL_NAME" ] && [ -d "tests/$SKILL_NAME" ]; then
+          if [ -n "$SKILL_NAME" ] && [ ! -d "tests/$SKILL_NAME" ]; then
+            echo "::error::Requested skill test directory 'tests/$SKILL_NAME' does not exist."
+            exit 1
+          fi
+          set +e
+          if [ -n "$SKILL_NAME" ]; then
             uv run pytest "tests/$SKILL_NAME" -v
           else
-            uv run pytest tests --ignore=tests/_meta -v || true
+            uv run pytest tests --ignore=tests/_meta -v
+          fi
+          rc=$?
+          set -e
+          # pytest exit code 5 means zero skill-specific tests were collected (pure Markdown skills)
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 5 ]; then
+            echo "Skill unit tests failed with exit code $rc"
+            exit "$rc"
           fi
         shell: bash

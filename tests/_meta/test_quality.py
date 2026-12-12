@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+import warnings
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -40,6 +42,15 @@ DISALLOWED_EXTENSIONS = {
     ".tar",
     ".gz",
     ".bin",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".pdf",
+    ".docx",
+    ".xlsx",
+    ".pptx",
 }
 
 
@@ -160,19 +171,86 @@ def test_skill_quality_and_hygiene(skill_dir: Path) -> None:
 
 
 def test_no_near_duplicate_descriptions() -> None:
-    """Prevent duplicate skills with nearly identical trigger descriptions."""
-    descriptions: list[tuple[str, str]] = []
+    """Prevent duplicates via description Jaccard and cross-language tag/structure heuristics."""
+    records: list[tuple[str, str, str, set[str], int]] = []
     for skill_dir in discover_skill_dirs():
-        fm, _ = split_frontmatter(skill_dir / "SKILL.md")
-        descriptions.append((skill_dir.name, str(fm.get("description", ""))))
+        fm, body = split_frontmatter(skill_dir / "SKILL.md")
+        meta = fm.get("metadata", {})
+        tags = {t.strip().lower() for t in str(meta.get("tags", "")).split(",") if t.strip()}
+        h2_count = sum(1 for line in body.splitlines() if line.startswith("## "))
+        records.append(
+            (
+                skill_dir.name,
+                str(fm.get("description", "")),
+                str(meta.get("category", "")),
+                tags,
+                h2_count,
+            )
+        )
+        if meta.get("translation_of"):
+            # Declared translation pairs are intentionally allowed to share structure/tags.
+            records[-1] = (
+                skill_dir.name,
+                str(fm.get("description", "")),
+                f"translation:{meta['translation_of']}",
+                tags,
+                h2_count,
+            )
 
-    for idx, (name_a, desc_a) in enumerate(descriptions):
-        for name_b, desc_b in descriptions[idx + 1 :]:
+    for idx, (name_a, desc_a, cat_a, tags_a, h2_a) in enumerate(records):
+        for name_b, desc_b, cat_b, tags_b, h2_b in records[idx + 1 :]:
             sim = jaccard_similarity(desc_a, desc_b)
             assert sim < JACCARD_DUPLICATE_THRESHOLD, (
                 f"Skills '{name_a}' and '{name_b}' have overly similar descriptions "
                 f"(Jaccard={sim:.2f} >= {JACCARD_DUPLICATE_THRESHOLD})"
             )
+            if cat_a == cat_b and tags_a and tags_b:
+                tag_sim = len(tags_a & tags_b) / len(tags_a | tags_b)
+                if tag_sim >= 0.75 and abs(h2_a - h2_b) <= 1:
+                    raise AssertionError(
+                        f"Skills '{name_a}' and '{name_b}' look like undeclared cross-language "
+                        f"duplicates (tag_jaccard={tag_sim:.2f}, headings={h2_a}/{h2_b}); "
+                        "set metadata.translation_of if intentional."
+                    )
+
+
+def check_last_verified_freshness(
+    last_verified: str,
+    skill_name: str,
+    now: datetime | None = None,
+) -> None:
+    """Fail if last_verified is in the future; emit warning if older than 12 months."""
+    ref_now = now or datetime.now(UTC)
+    yr, mo = (int(x) for x in last_verified.split("-"))
+    delta_months = (ref_now.year - yr) * 12 + (ref_now.month - mo)
+    if delta_months < 0:
+        raise AssertionError(
+            f"{skill_name}: metadata.last_verified '{last_verified}' cannot be in the future"
+        )
+    if delta_months > 12:
+        warnings.warn(
+            f"{skill_name}: metadata.last_verified '{last_verified}' is {delta_months} months old "
+            "(> 12 months); consider re-verifying.",
+            UserWarning,
+            stacklevel=2,
+        )
+
+
+@pytest.mark.parametrize("skill_dir", discover_skill_dirs(), ids=lambda p: p.name)
+def test_skill_freshness(skill_dir: Path) -> None:
+    """Check metadata.last_verified is not in the future and warn if stale (>12 months)."""
+    fm, _ = split_frontmatter(skill_dir / "SKILL.md")
+    last_verified = str(fm.get("metadata", {}).get("last_verified", "")).strip()
+    check_last_verified_freshness(last_verified, skill_dir.name)
+
+
+def test_freshness_future_error_and_stale_warning() -> None:
+    """Verify future last_verified fails and >12 months emits a UserWarning."""
+    ref_now = datetime(2026, 12, 12, tzinfo=UTC)
+    with pytest.raises(AssertionError, match="future"):
+        check_last_verified_freshness("2027-01", "future-skill", now=ref_now)
+    with pytest.warns(UserWarning, match="14 months old"):
+        check_last_verified_freshness("2025-10", "stale-skill", now=ref_now)
 
 
 def test_build_catalog_dry_run() -> None:

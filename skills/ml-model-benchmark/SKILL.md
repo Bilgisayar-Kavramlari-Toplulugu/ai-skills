@@ -8,15 +8,15 @@ metadata:
   language: "en"
   tags: "benchmark,cross-validation,model-selection,evaluation"
   author: "bkt-ai-community"
-  version: "1.0.0"
-  maturity: "verified"
+  version: "1.1.0"
+  maturity: "community"
   status: "active"
   last_verified: "2026-12"
 ---
 
 # Reproducible ML Model Benchmark (`ml-model-benchmark`)
 
-Follow this protocol whenever comparing machine learning models so winners reflect real generalization rather than lucky random seeds, leaky preprocessing, or mismatched metrics.
+Follow this protocol whenever comparing machine learning models so winners reflect real generalization rather than lucky seeds, leaky preprocessing, or multiple-comparison noise.
 
 ## When to Use
 
@@ -31,35 +31,43 @@ Always benchmark **both**:
 1. A **trivial dummy baseline** (`DummyClassifier(strategy="most_frequent")` or `DummyRegressor(strategy="median")`).
 2. A **fast linear/interpretable baseline** (Regularized Logistic Regression / Ridge / single shallow Decision Tree) inside an explicit `Pipeline`.
 
-Never declare a complex gradient-boosted or neural model "good" without showing its delta over the linear baseline.
+Never declare a complex gradient-boosted or neural model "good" without showing its paired gain over the linear baseline.
 
 ### 2. Freeze Identical Folds & Preprocessing Isolation
-- Define **one shared CV splitter** (`StratifiedKFold`, `GroupKFold`, or `TimeSeriesSplit`) with a fixed `random_state` and pass the exact same fold indices to every candidate model.
-- Wrap all imputers, encoders, scalers, and feature selectors inside `sklearn.pipeline.Pipeline` / `ColumnTransformer` (fit strictly on each training fold).
-- Never tune hyperparameters on the final holdout test set; keep a locked test split untouched until model selection is complete.
+- Choose the splitter that matches the data structure and respect each class's valid parameters:
+  - **IID / stratified classification**: `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`.
+  - **Grouped entities**: `GroupKFold(n_splits=5)` — in scikit-learn >= 1.6 you may pass `shuffle=True, random_state=42`; in older versions `GroupKFold` does not accept `random_state` (use deterministic group ordering or `StratifiedGroupKFold(shuffle=True, random_state=42)`).
+  - **Time-ordered data**: `TimeSeriesSplit(n_splits=5, gap=...)` — **never** pass `random_state` (`TimeSeriesSplit` is deterministic and raises `TypeError` on `random_state`); set `gap` to buffer overlapping label horizons.
+- Wrap all imputers, encoders, scalers, and feature selectors inside `sklearn.pipeline.Pipeline` / `ColumnTransformer` fit strictly on each training fold.
+- **Nested CV**: If you tune hyperparameters, run tuning in an **inner CV loop** and evaluate on the **outer CV loop** (or keep tuning strictly out of the final locked test split) to prevent optimistic selection bias.
 
-### 3. Pick Primary + Secondary Metrics Aligned to Costs
-- **Imbalanced classification**: prefer `PR-AUC` (`average_precision`) + `ROC-AUC` + `Brier score` (calibration) + thresholded `F1`/`Recall@K`, not raw accuracy.
-- **Regression with outliers**: report both `MAE` (median-aligned) and `RMSE` (tail-sensitive), plus `R^2` or percentage error only when denominators are non-zero.
-- **Operational metrics**: record **fit time (s)**, **inference latency per 1k rows**, and **peak memory / artifact size** alongside predictive quality.
+### 3. Pick Primary + Secondary Metrics & State Optimization Direction
+- **Imbalanced classification**: report `PR-AUC` (`average_precision`, **higher is better**), `ROC-AUC` (**higher is better**), `Brier score` / `LogLoss` (**lower is better**), and thresholded `F1` (**higher is better**) instead of raw accuracy.
+- **Regression**: report `MAE` and `RMSE` (**lower is better**), alongside `R^2` (**higher is better**) only when variance is meaningful.
+- **Operational metrics**: record **fit time (s)**, **inference latency per 1k rows**, and **artifact size**.
 
-### 4. Compare Mean ± Std Across Folds (Not Single Runs)
-- Report `mean ± std` across at least 5 folds (or multiple rolling windows for time series).
-- If Model A's improvement over Model B is smaller than `0.5 * std` across folds, treat them as statistically tied and prefer the simpler, faster, or better-calibrated model.
-
-### 5. Reproducibility Metadata
-Record exact dataset version/row count, split rule, random seed, library versions, and hardware notes alongside the results table.
+### 4. Paired Fold Comparison & Uncertainty (No Arbitrary Std Thresholds)
+- Compute **paired per-fold differences** $\Delta_i = \text{score}_{A,i} - \text{score}_{B,i}$ on identical folds and report both `mean(Δ)` and `std(Δ)` (raw fold std alone hides shared fold difficulty).
+- To judge whether an observed gain is distinguishable from noise, apply a **Nadeau–Bengio corrected resampled t-test** (accounting for fold overlap) or a **paired bootstrap confidence interval** over folds/predictions.
+- **Seed variance**: For stochastic models (XGBoost/LightGBM/MLP/RF), also run multiple random seeds (`seeds=[42, 43, 44]`) on fixed folds and report seed std separately from fold std.
+- **Multiple-comparison warning**: Comparing many tuned models against one test set inflates false positives ("winner's curse"); re-verify the top finalist on a fresh locked split or outer fold.
 
 ## Benchmark Output Format
 
 Return a markdown comparison table ordered from simplest baseline to most complex candidate:
 
-| Model | Primary Metric (mean ± std) | Secondary Metric | Fit Time (s) | Notes |
-|---|---|---|---|---|
-| Dummy Baseline | ... | ... | ... | ... |
-| Linear / Ridge Baseline | ... | ... | ... | ... |
-| Candidate Model | ... | ... | ... | ... |
+| Model | Primary Metric (mean ± fold std) | Paired Δ vs Linear Baseline (mean ± std) | Seed Std | Fit Time (s) | Direction |
+|---|---|---|---|---|---|
+| Dummy Baseline | ... | ... | - | ... | higher/lower better |
+| Linear / Ridge Baseline | ... | 0.000 ± 0.000 | ... | ... | ... |
+| Candidate Model | ... | ... | ... | ... | ... |
 
 Follow the table with:
-- **Winner & Confidence**: whether the gain over the linear baseline exceeds fold variance.
-- **Calibration / Error Slice Check**: worst-performing subgroup or residual pattern to inspect next.
+- **Statistical & Practical Verdict**: paired difference confidence (Nadeau–Bengio / bootstrap CI) plus latency/complexity tradeoff.
+- **Error Slice & Calibration Check**: worst-performing subgroup or calibration gap to inspect next.
+
+## Example Test Prompts
+
+- **Should trigger 1**: `"Compare Logistic Regression, Random Forest, and LightGBM on this imbalanced churn dataset with proper CV and paired fold stats."`
+- **Should trigger 2**: `"Set up a nested cross-validation benchmark for our time-series demand regression models without leakage."`
+- **Should NOT trigger**: `"Plot a bar chart of monthly revenue by country from this CSV."`

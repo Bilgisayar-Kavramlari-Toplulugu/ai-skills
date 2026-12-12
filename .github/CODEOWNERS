@@ -2,6 +2,8 @@
 #
 # Not: GitHub Free planında CODEOWNERS yalnızca Public repolarda ve en az
 # 'Write' yetkisine sahip kullanıcı/takımlarla çalışır.
-# İleride kategori sorumluları eklediğinizde org takımını (@org/maintainers) ekleyebilirsiniz.
+# Tek code owner + "1 onay + Code Owner onayı" aktifken bakımcı kendi PR'ını
+# onaylayamaz; ya ikinci bir bakımcı atanmalı ya da OrganizationAdmin için
+# yalnızca 'pull_request' aşamasında geçici bypass açık bırakılmalıdır.
 
 * @kadir465

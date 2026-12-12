@@ -7,7 +7,9 @@ import re
 import shutil
 import subprocess
 import sys
+import sysconfig
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
@@ -41,17 +43,35 @@ REQUIRED_METADATA_KEYS = (
 
 def _find_skills_ref_executable() -> str:
     """Locate the skills-ref CLI executable inside the active Python environment."""
-    exe_dir = Path(sys.executable).resolve().parent
-    for candidate_name in ("skills-ref.exe", "skills-ref"):
-        candidate = exe_dir / candidate_name
-        if candidate.is_file():
-            return str(candidate)
+    candidate_dirs: list[Path] = []
+    scripts_path = sysconfig.get_path("scripts")
+    if scripts_path:
+        candidate_dirs.append(Path(scripts_path))
+    candidate_dirs.append(Path(sys.executable).parent)
+
+    for directory in candidate_dirs:
+        for candidate_name in ("skills-ref.exe", "skills-ref"):
+            candidate = directory / candidate_name
+            if candidate.is_file():
+                return str(candidate)
+
     found = shutil.which("skills-ref")
     if found:
         return found
     raise AssertionError(
         "skills-ref CLI not found in current environment. Run `uv sync` first."
     )
+
+
+def test_find_skills_ref_executable_prefers_sysconfig_scripts(tmp_path: Path) -> None:
+    """Ensure _find_skills_ref_executable resolves venv scripts without following symlinks."""
+    scripts_dir = tmp_path / "venv" / "bin"
+    scripts_dir.mkdir(parents=True)
+    fake_exe = scripts_dir / "skills-ref"
+    fake_exe.write_text("#!/bin/sh\n", encoding="utf-8")
+
+    with patch("tests._meta.test_spec.sysconfig.get_path", return_value=str(scripts_dir)):
+        assert _find_skills_ref_executable() == str(fake_exe)
 
 
 def test_skill_directories_exist() -> None:
@@ -65,10 +85,25 @@ def test_manifests_and_version_sync() -> None:
     expected_version = read_pyproject_version()
 
     root_manifest = json.loads((REPO_ROOT / "plugin.json").read_text(encoding="utf-8"))
+    allowed_agent_plugin_keys = {
+        "$schema",
+        "name",
+        "version",
+        "description",
+        "author",
+        "homepage",
+        "repository",
+        "license",
+        "keywords",
+        "extensions",
+    }
+    assert set(root_manifest.keys()).issubset(allowed_agent_plugin_keys)
+    assert "skills" not in root_manifest, "Agent Plugins 1.0 schema forbids 'skills' field"
     assert root_manifest["name"] == "bkt-ai-skills"
     assert root_manifest["version"] == expected_version
-    assert root_manifest["skills"] == "./skills"
-    assert root_manifest["$schema"].startswith("https://agent-plugins.org/")
+    assert (
+        root_manifest["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+    )
 
     claude_manifest = json.loads(
         (REPO_ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
@@ -76,6 +111,8 @@ def test_manifests_and_version_sync() -> None:
     assert claude_manifest["name"] == "bkt-ai-skills"
     assert claude_manifest["version"] == expected_version
     assert claude_manifest["skills"] == "./skills"
+    assert root_manifest["description"] == claude_manifest["description"]
+    assert root_manifest["author"] == claude_manifest["author"]
 
     marketplace_path = REPO_ROOT / ".claude-plugin" / "marketplace.json"
     assert marketplace_path.is_file(), "Run scripts/build_catalog.py to generate marketplace.json"
@@ -138,6 +175,13 @@ def test_skill_frontmatter_and_schema(skill_dir: Path) -> None:
     assert 1 <= len(tags) <= 8, f"Expected 1..8 tags, got {len(tags)}"
     for tag in tags:
         assert KEBAB_RE.match(tag), f"Tag '{tag}' must be lowercase kebab-case"
+
+    if "translation_of" in meta:
+        target = meta["translation_of"].strip()
+        assert KEBAB_RE.match(target), f"translation_of '{target}' must be kebab-case"
+        assert target != dir_name, "translation_of cannot point to self"
+        existing_names = {p.name for p in discover_skill_dirs()}
+        assert target in existing_names, f"translation_of target '{target}' does not exist"
 
 
 @pytest.mark.parametrize("skill_dir", discover_skill_dirs(), ids=lambda p: p.name)

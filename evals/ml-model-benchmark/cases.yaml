@@ -1,0 +1,17 @@
+skill: ml-model-benchmark
+cases:
+  - id: trigger-imbalanced-cv
+    prompt: "Compare Logistic Regression, Random Forest, and LightGBM on this imbalanced churn dataset with proper CV and paired fold stats."
+    should_trigger: true
+    expect_contains:
+      - "PR-AUC"
+      - "StratifiedKFold"
+  - id: trigger-nested-ts-cv
+    prompt: "Set up a nested cross-validation benchmark for our time-series demand regression models without leakage."
+    should_trigger: true
+    expect_contains:
+      - "TimeSeriesSplit"
+      - "gap"
+  - id: no-trigger-bar-chart
+    prompt: "Plot a bar chart of monthly revenue by country from this CSV."
+    should_trigger: false

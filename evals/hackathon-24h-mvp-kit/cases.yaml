@@ -1,0 +1,17 @@
+skill: hackathon-24h-mvp-kit
+cases:
+  - id: trigger-24h-plan
+    prompt: "24 saatlik bir yapay zeka hackathonunda RAG tabanlı hukuk asistanı yapacağız; kapsam kesme ve saatlik plan çıkar."
+    should_trigger: true
+    expect_contains:
+      - "Kapsam"
+      - "Feature Freeze"
+  - id: trigger-pitch-skeleton
+    prompt: "Hackathon projemiz için 3 dakikalık jüri pitch iskeleti ve canlı demo yedek planı hazırla."
+    should_trigger: true
+    expect_contains:
+      - "Demo"
+      - "Pitch"
+  - id: no-trigger-imbalance
+    prompt: "Tablosal veri setimizdeki sınıf dengesizliği için cross-validation metriği seç."
+    should_trigger: false

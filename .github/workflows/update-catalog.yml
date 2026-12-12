@@ -19,22 +19,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
+
+      - name: Warn if CATALOG_BOT_TOKEN is missing
+        if: ${{ secrets.CATALOG_BOT_TOKEN == '' }}
+        run: |
+          echo "::warning::CATALOG_BOT_TOKEN tanimli degil; Bot PR check'leri tetiklenmeyecek."
+          {
+            echo "### Uyari: CATALOG_BOT_TOKEN Tanimli Degil"
+            echo ""
+            echo "Bot PR check'leri tetiklenmeyecek (varsayilan \`GITHUB_TOKEN\` diger workflow'lari baslatmaz)."
+            echo "Zorunlu status check'lerin otomatik calismasi icin repo secret olarak \`CATALOG_BOT_TOKEN\` tanimlayin."
+          } >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
 
       - name: Regenerate catalog, README, and marketplace.json
         run: uv run python scripts/build_catalog.py
 
+      # Not: GITHUB_TOKEN ile açılan PR'lar güvenlik gereği diğer workflow'ları tetiklemez;
+      # zorunlu check'lerin otomatik çalışması için repo secret olarak CATALOG_BOT_TOKEN
+      # (scoped GitHub App token veya fine-grained PAT) tanımlanmalıdır.
       - name: Open Bot PR if generated files changed
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          token: ${{ secrets.CATALOG_BOT_TOKEN || github.token }}
           commit-message: "chore(catalog): katalog, README ve marketplace guncellemesi"
           branch: chore/sync-catalog
           delete-branch: true
@@ -43,10 +59,10 @@ jobs:
             `main` dalındaki beceri değişiklikleri sonrasında `scripts/build_catalog.py` tarafından otomatik üretilen güncelleme PR'ıdır.
 
             - `catalog/*.md` kategori sayfaları
-            - `README.md` kategori özet tablosu
+            - `README.md` beceri ve kategori vitrin tabloları
             - `.claude-plugin/marketplace.json` Claude Code paket tanımları
 
-            Kontrol edip tek tıkla merge edebilirsiniz.
+            Kontrol edip merge edebilirsiniz.
           labels: |
             automated
             catalog-sync

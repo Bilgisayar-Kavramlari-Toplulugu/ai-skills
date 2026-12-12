@@ -37,6 +37,12 @@ metadata:
 
 Ajanın kullanıcıya sunacağı standart rapor veya dosya yapısını kısa bir örnekle gösterin.
 
+## Örnek Test İstemleri
+
+- **Tetiklenmeli 1**: `...`
+- **Tetiklenmeli 2**: `...`
+- **Tetiklenmemeli**: `...`
+
 ## Referanslar ve Ek Kaynaklar
 
 - Uzun şablonlar veya detaylı kontrol tabloları için bkz. [REFERENCE.md](references/REFERENCE.md).
