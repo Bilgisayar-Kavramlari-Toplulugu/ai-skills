@@ -24,7 +24,7 @@ Aşağıdaki türde açılan öneriler ve PR'lar inceleme sırasına alınmadan 
 
 Yeni bir beceri eklemek için **önce Issue açmanız zorunludur** *(mevcut bir becerideki yazım hatası veya küçük hata düzeltmeleri için doğrudan PR açabilirsiniz)*:
 
-1. **Issue Açın**: [Yeni Skill Önerisi](https://github.com/bkt-ai-community/bkt-ai-skills/issues/new?template=skill-proposal.yml) şablonunu doldurun.
+1. **Issue Açın**: [Yeni Skill Önerisi](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/issues/new?template=skill-proposal.yml) şablonunu doldurun.
 2. **Bakımcı Onayı Bekleyin**: Bakımcı kapsam ve çakışma kontrolü yapıp uygunsa `approved-for-pr` etiketini verir.
 3. **Fork & Branch**: Repoyu fork'layın ve beceri adıyla dal açın (`git checkout -b feat/skill-adi`).
 4. **Şablonu Kopyalayın**: `template/skill-template/` klasörünü `skills/<skill-name>/` olarak kopyalayın.

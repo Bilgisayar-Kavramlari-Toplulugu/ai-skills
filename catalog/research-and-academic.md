@@ -11,7 +11,7 @@ Literatür taraması, yapılandırılmış makale özeti, tekrarlanabilirlik ve 
 ## Hızlı Tekil Kurulum
 
 ```bash
-npx skills add bkt-ai-community/bkt-ai-skills --skill paper-summarizer-tr
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill paper-summarizer-tr
 ```
 
 ---

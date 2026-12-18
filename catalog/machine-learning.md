@@ -11,7 +11,7 @@ Model kıyaslama, özellik mühendisliği, sınıf dengesizliği, PyTorch ve HPO
 ## Hızlı Tekil Kurulum
 
 ```bash
-npx skills add bkt-ai-community/bkt-ai-skills --skill ml-model-benchmark
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill ml-model-benchmark
 ```
 
 ---

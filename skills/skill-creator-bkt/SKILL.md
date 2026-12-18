@@ -7,7 +7,7 @@ metadata:
   category: meta-skills
   language: "tr"
   tags: "skill-creator,agentskills,pr-hazirlik,standart"
-  author: "bkt-ai-community"
+  author: "Bilgisayar-Kavramlari-Toplulugu"
   version: "1.1.0"
   maturity: "community"
   status: "active"

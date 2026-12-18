@@ -7,7 +7,7 @@ metadata:
   category: hackathon-and-community
   language: "tr"
   tags: "hackathon,mvp,pitch,proje-plani,turkce"
-  author: "bkt-ai-community"
+  author: "Bilgisayar-Kavramlari-Toplulugu"
   version: "1.0.0"
   maturity: "community"
   status: "active"

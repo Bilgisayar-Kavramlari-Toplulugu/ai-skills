@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-REPO_OWNER = "bkt-ai-community"
-REPO_NAME = "bkt-ai-skills"
+REPO_OWNER = "Bilgisayar-Kavramlari-Toplulugu"
+REPO_NAME = "ai-skills"
 
 
 @dataclass(frozen=True)

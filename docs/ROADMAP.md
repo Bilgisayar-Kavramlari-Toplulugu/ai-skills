@@ -1,6 +1,6 @@
 # Yol Haritası (`ROADMAP.md`)
 
-`bkt-ai-skills` deposunda öncelikli olarak eklenmesi hedeflenen beceriler iki dalga halinde planlanmıştır. Katkı yapmak için ilgili becerinin Issue taslağını veya açık [`good-first-skill`](https://github.com/bkt-ai-community/bkt-ai-skills/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-skill) kaydını kullanabilirsiniz.
+`bkt-ai-skills` deposunda öncelikli olarak eklenmesi hedeflenen beceriler iki dalga halinde planlanmıştır. Katkı yapmak için ilgili becerinin Issue taslağını veya açık [`good-first-skill`](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-skill) kaydını kullanabilirsiniz.
 
 ---
 

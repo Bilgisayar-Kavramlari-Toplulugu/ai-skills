@@ -7,7 +7,7 @@ metadata:
   category: llm-and-agents
   language: "en"
   tags: "rag,evaluation,retrieval,groundedness"
-  author: "bkt-ai-community"
+  author: "Bilgisayar-Kavramlari-Toplulugu"
   version: "1.0.0"
   maturity: "community"
   status: "active"

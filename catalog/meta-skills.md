@@ -11,7 +11,7 @@ SKILL.md üretimi, AGENTS.md oluşturma, sistem promptu ve değerlendirme rubri�
 ## Hızlı Tekil Kurulum
 
 ```bash
-npx skills add bkt-ai-community/bkt-ai-skills --skill skill-creator-bkt
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill skill-creator-bkt
 ```
 
 ---

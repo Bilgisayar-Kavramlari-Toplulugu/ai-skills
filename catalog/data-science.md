@@ -11,7 +11,7 @@ EDA, veri temizleme, istatistiksel testler, görselleştirme, SQL ve zaman seris
 ## Hızlı Tekil Kurulum
 
 ```bash
-npx skills add bkt-ai-community/bkt-ai-skills --skill ml-eda-checklist
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill ml-eda-checklist
 ```
 
 ---

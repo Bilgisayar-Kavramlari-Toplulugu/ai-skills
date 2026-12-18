@@ -8,16 +8,16 @@ Bu rehber, `bkt-ai-skills` becerilerini kendi kodlama ajanınıza kurup ilk kez 
 
 ```bash
 # Tüm becerileri listele
-npx skills add bkt-ai-community/bkt-ai-skills --list
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --list
 
 # Bir beceriyi kur (ör. ml-eda-checklist)
-npx skills add bkt-ai-community/bkt-ai-skills --skill ml-eda-checklist
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill ml-eda-checklist
 ```
 
 Claude Code kullanıyorsanız:
 
 ```text
-/plugin marketplace add bkt-ai-community/bkt-ai-skills
+/plugin marketplace add Bilgisayar-Kavramlari-Toplulugu/ai-skills
 ```
 
 ## 2. Ajan Üzerinde Test Etme

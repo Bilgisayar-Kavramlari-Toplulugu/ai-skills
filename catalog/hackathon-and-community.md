@@ -11,7 +11,7 @@
 ## Hızlı Tekil Kurulum
 
 ```bash
-npx skills add bkt-ai-community/bkt-ai-skills --skill hackathon-24h-mvp-kit
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill hackathon-24h-mvp-kit
 ```
 
 ---

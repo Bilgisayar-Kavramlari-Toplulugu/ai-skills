@@ -4,7 +4,7 @@ AI kodlama ajanları için topluluk tarafından yazılan, doğrulanabilir ve aç
 
 [English (`README.en.md`)](./README.en.md) · [Başlangıç Rehberi](./docs/GETTING_STARTED.md) · [Mimari](./docs/ARCHITECTURE.md) · [Yol Haritası](./docs/ROADMAP.md) · [Katkı Rehberi](./CONTRIBUTING.md)
 
-[![CI](https://github.com/bkt-ai-community/bkt-ai-skills/actions/workflows/validate-pr.yml/badge.svg)](https://github.com/bkt-ai-community/bkt-ai-skills/actions/workflows/validate-pr.yml)
+[![CI](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/actions/workflows/validate-pr.yml/badge.svg)](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/actions/workflows/validate-pr.yml)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-green.svg)](./LICENSE)
 [![Agent Skills Uyumlu](https://img.shields.io/badge/Agent_Skills-skills--ref-blue.svg)](https://agentskills.io)
 
@@ -16,7 +16,7 @@ AI kodlama ajanları için topluluk tarafından yazılan, doğrulanabilir ve aç
 
 Claude Code, Cursor, Codex CLI, Gemini CLI ve Antigravity gibi AI kodlama ajanları genel amaçlıdır. Belirli bir işte (ör. sızıntısız model kıyaslama, RAG değerlendirme, makale özetleme) her seferinde aynı hataları yapabilirler. Beceri (*skill*), ajana bu işi nasıl yapacağını adım adım, karar kuralları ve çıktı formatıyla anlatan küçük bir Markdown paketidir.
 
-`bkt-ai-skills`, Bilgisayar Kavramları Topluluğu Yapay Zeka Grubu'nun (`bkt-ai-community`) bu paketleri tek yerde toplayan, standartlara göre doğrulayan ve tek komutla kurulabilir hale getiren açık kaynak deposudur.
+`bkt-ai-skills`, Bilgisayar Kavramları Topluluğu Yapay Zeka Grubu'nun (`Bilgisayar-Kavramlari-Toplulugu`) bu paketleri tek yerde toplayan, standartlara göre doğrulayan ve tek komutla kurulabilir hale getiren açık kaynak deposudur.
 
 Üç ilkemiz:
 
@@ -56,8 +56,8 @@ Bu yüzden iyi bir beceri küçük ve odaklıdır; `description` alanı ne yapt�
 ### 1. `npx skills add` (Tüm Ajanlar — Önerilen)
 
 ```bash
-npx skills add bkt-ai-community/bkt-ai-skills --list
-npx skills add bkt-ai-community/bkt-ai-skills --skill ml-eda-checklist
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --list
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill ml-eda-checklist
 ```
 
 Beklenen sonuç: Mevcut beceriler listelenir ve seçilen beceri ajanınızın beceri dizinine kurulur.
@@ -65,7 +65,7 @@ Beklenen sonuç: Mevcut beceriler listelenir ve seçilen beceri ajanınızın be
 ### 2. Claude Code Marketplace
 
 ```text
-/plugin marketplace add bkt-ai-community/bkt-ai-skills
+/plugin marketplace add Bilgisayar-Kavramlari-Toplulugu/ai-skills
 ```
 
 Beklenen sonuç: `bkt-ai-skills-all` tam paketi ve kategori bazlı alt paketler `/plugin` menüsünde seçilebilir hale gelir.
@@ -73,8 +73,8 @@ Beklenen sonuç: `bkt-ai-skills-all` tam paketi ve kategori bazlı alt paketler 
 ### 3. Manuel Kopyalama
 
 ```bash
-git clone --depth 1 https://github.com/bkt-ai-community/bkt-ai-skills.git
-cp -r bkt-ai-skills/skills/ml-eda-checklist .claude/skills/
+git clone --depth 1 https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills.git
+cp -r ai-skills/skills/ml-eda-checklist .claude/skills/
 ```
 
 Beklenen sonuç: `SKILL.md` ve varsa `references/` dosyaları proje içi beceri dizininize kopyalanır.
@@ -92,13 +92,13 @@ Beklenen sonuç: `SKILL.md` ve varsa `references/` dosyaları proje içi beceri 
 
 | Beceri | Kategori | Dil | Olgunluk | Özet | Kurulum |
 |---|---|---|---|---|---|
-| [`ml-eda-checklist`](./skills/ml-eda-checklist/SKILL.md) | [Veri Bilimi & Analitik](./catalog/data-science.md) | EN | `community` | Structured exploratory data analysis checklist for tabular datasets. | `npx skills add bkt-ai-community/bkt-ai-skills --skill ml-eda-checklist` |
-| [`hackathon-24h-mvp-kit`](./skills/hackathon-24h-mvp-kit/SKILL.md) | [Hackathon, Kariyer & Topluluk](./catalog/hackathon-and-community.md) | TR | `community` | 24 saatlik AI hackathonları için acımasız kapsam kesme, saat bazlı çalışma planı, canlı demo/pitch iskeleti ve sık görülen son-dakika... | `npx skills add bkt-ai-community/bkt-ai-skills --skill hackathon-24h-mvp-kit` |
-| [`rag-eval-checklist`](./skills/rag-eval-checklist/SKILL.md) | [LLM, RAG & AI Ajanları](./catalog/llm-and-agents.md) | EN | `community` | End-to-end RAG evaluation checklist separating retrieval metrics from generation faithfulness, golden dataset curation, and... | `npx skills add bkt-ai-community/bkt-ai-skills --skill rag-eval-checklist` |
-| [`ml-model-benchmark`](./skills/ml-model-benchmark/SKILL.md) | [Makine Öğrenmesi & Derin Öğrenme](./catalog/machine-learning.md) | EN | `community` | Fair and reproducible ML model benchmarking workflow for tabular and classical ML tasks. | `npx skills add bkt-ai-community/bkt-ai-skills --skill ml-model-benchmark` |
-| [`skill-creator-bkt`](./skills/skill-creator-bkt/SKILL.md) | [Meta-Skills & Ajan Mühendisliği](./catalog/meta-skills.md) | TR | `community` | Guide for authoring high-quality, standards-compliant skills for the bkt-ai-skills repository. | `npx skills add bkt-ai-community/bkt-ai-skills --skill skill-creator-bkt` |
-| [`paper-summarizer-tr`](./skills/paper-summarizer-tr/SKILL.md) | [Akademik Araştırma & Makale](./catalog/research-and-academic.md) | TR | `community` | Akademik makaleleri (arXiv, PDF, metin) metodoloji, veri seti, deney düzeneği, kısıtlar ve yeniden üretilebilirlik odaklı... | `npx skills add bkt-ai-community/bkt-ai-skills --skill paper-summarizer-tr` |
-| [`uv-ruff-pytest-starter`](./skills/uv-ruff-pytest-starter/SKILL.md) | [Yazılım Geliştirme & AI Araçları](./catalog/software-and-devtools.md) | EN | `community` | Modern Python project scaffolding checklist using uv, pyproject.toml, src-layout, ruff, pytest, and pre-commit. | `npx skills add bkt-ai-community/bkt-ai-skills --skill uv-ruff-pytest-starter` |
+| [`ml-eda-checklist`](./skills/ml-eda-checklist/SKILL.md) | [Veri Bilimi & Analitik](./catalog/data-science.md) | EN | `community` | Structured exploratory data analysis checklist for tabular datasets. | `npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill ml-eda-checklist` |
+| [`hackathon-24h-mvp-kit`](./skills/hackathon-24h-mvp-kit/SKILL.md) | [Hackathon, Kariyer & Topluluk](./catalog/hackathon-and-community.md) | TR | `community` | 24 saatlik AI hackathonları için acımasız kapsam kesme, saat bazlı çalışma planı, canlı demo/pitch iskeleti ve sık görülen son-dakika... | `npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill hackathon-24h-mvp-kit` |
+| [`rag-eval-checklist`](./skills/rag-eval-checklist/SKILL.md) | [LLM, RAG & AI Ajanları](./catalog/llm-and-agents.md) | EN | `community` | End-to-end RAG evaluation checklist separating retrieval metrics from generation faithfulness, golden dataset curation, and... | `npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill rag-eval-checklist` |
+| [`ml-model-benchmark`](./skills/ml-model-benchmark/SKILL.md) | [Makine Öğrenmesi & Derin Öğrenme](./catalog/machine-learning.md) | EN | `community` | Fair and reproducible ML model benchmarking workflow for tabular and classical ML tasks. | `npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill ml-model-benchmark` |
+| [`skill-creator-bkt`](./skills/skill-creator-bkt/SKILL.md) | [Meta-Skills & Ajan Mühendisliği](./catalog/meta-skills.md) | TR | `community` | Guide for authoring high-quality, standards-compliant skills for the bkt-ai-skills repository. | `npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill skill-creator-bkt` |
+| [`paper-summarizer-tr`](./skills/paper-summarizer-tr/SKILL.md) | [Akademik Araştırma & Makale](./catalog/research-and-academic.md) | TR | `community` | Akademik makaleleri (arXiv, PDF, metin) metodoloji, veri seti, deney düzeneği, kısıtlar ve yeniden üretilebilirlik odaklı... | `npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill paper-summarizer-tr` |
+| [`uv-ruff-pytest-starter`](./skills/uv-ruff-pytest-starter/SKILL.md) | [Yazılım Geliştirme & AI Araçları](./catalog/software-and-devtools.md) | EN | `community` | Modern Python project scaffolding checklist using uv, pyproject.toml, src-layout, ruff, pytest, and pre-commit. | `npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill uv-ruff-pytest-starter` |
 
 ### Aktif Kategoriler
 
@@ -220,7 +220,7 @@ Katkı vermek için kod bilmen gerekmez: iyi bir beceri çoğunlukla iyi yazılm
 
 ### Adım Adım
 
-1. **Issue aç.** [Yeni Beceri Önerisi](https://github.com/bkt-ai-community/bkt-ai-skills/issues/new?template=skill-proposal.yml) şablonunu doldur ya da hazır [`good-first-skill`](https://github.com/bkt-ai-community/bkt-ai-skills/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-skill) görevlerinden birini seç. Küçük hata düzeltmeleri için doğrudan PR açabilirsin.
+1. **Issue aç.** [Yeni Beceri Önerisi](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/issues/new?template=skill-proposal.yml) şablonunu doldur ya da hazır [`good-first-skill`](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-skill) görevlerinden birini seç. Küçük hata düzeltmeleri için doğrudan PR açabilirsin.
 2. **Onayı bekle.** Bakımcı kapsam ve çakışma kontrolü yapıp `approved-for-pr` etiketini verir.
 3. **Fork'la ve şablonu kopyala.** `template/skill-template/` içeriğini `skills/<beceri-adi>/` altına kopyala.
 4. **Yaz.** `SKILL.md` içindeki 4 zorunlu bölümü doldur ve `evals/<beceri-adi>/cases.yaml` ekle (en az 2 tetiklenmeli, 1 tetiklenmemeli vaka).
@@ -285,5 +285,5 @@ Her PR şu kontrollerden geçer:
 ## Lisans ve Topluluk
 
 - **Lisans:** [MIT](./LICENSE)
-- **Destek ve iletişim:** [`SUPPORT.md`](./SUPPORT.md) · [Discussions](https://github.com/bkt-ai-community/bkt-ai-skills/discussions) · [bkt-ai-community](https://github.com/bkt-ai-community)
+- **Destek ve iletişim:** [`SUPPORT.md`](./SUPPORT.md) · [Discussions](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/discussions) · [Bilgisayar-Kavramlari-Toplulugu](https://github.com/Bilgisayar-Kavramlari-Toplulugu)
 - **Davranış kuralları:** [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)

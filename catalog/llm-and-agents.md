@@ -11,7 +11,7 @@ RAG değerlendirme, vektör DB, ajan mimarisi, MCP sunucu yazımı ve Türkçe N
 ## Hızlı Tekil Kurulum
 
 ```bash
-npx skills add bkt-ai-community/bkt-ai-skills --skill rag-eval-checklist
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill rag-eval-checklist
 ```
 
 ---

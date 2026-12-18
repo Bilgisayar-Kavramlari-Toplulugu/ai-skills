@@ -7,7 +7,7 @@ metadata:
   category: machine-learning
   language: "en"
   tags: "benchmark,cross-validation,model-selection,evaluation"
-  author: "bkt-ai-community"
+  author: "Bilgisayar-Kavramlari-Toplulugu"
   version: "1.1.0"
   maturity: "community"
   status: "active"

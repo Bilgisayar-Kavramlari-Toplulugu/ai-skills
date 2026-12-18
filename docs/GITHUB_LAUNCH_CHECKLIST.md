@@ -64,7 +64,7 @@ git tag v0.2.0 && git push origin v0.2.0
 ### 5.1 Etiket Oluşturma (`gh label create`)
 
 ```bash
-REPO="bkt-ai-community/bkt-ai-skills"
+REPO="Bilgisayar-Kavramlari-Toplulugu/ai-skills"
 
 gh label create maintainer-core  --repo "$REPO" --color "b60205" --description "Cekirdek script, workflow ve meta-test degisiklik yetkisi" --force
 gh label create multi-skill-ok   --repo "$REPO" --color "5319e7" --description "Tek PR icinde birden fazla beceri degisikligine izin ver" --force
@@ -81,7 +81,7 @@ gh label create duplicate        --repo "$REPO" --color "cccccc" --description "
 ### 5.2 Yol Haritası Issue Taslaklarını Açma (`docs/roadmap-issues/*.md`)
 
 ```bash
-REPO="bkt-ai-community/bkt-ai-skills"
+REPO="Bilgisayar-Kavramlari-Toplulugu/ai-skills"
 
 for f in docs/roadmap-issues/*.md; do
   title=$(grep -m1 '^# ' "$f" | sed 's/^# //')
@@ -99,7 +99,7 @@ done
 ```bash
 # Yalnizca bkt-ai-skills deposu icin Contents (Read & write) + Pull requests (Read & write)
 # yetkili Fine-grained PAT veya GitHub App token'ini secret olarak tanimlayin:
-gh secret set CATALOG_BOT_TOKEN --repo bkt-ai-community/bkt-ai-skills
+gh secret set CATALOG_BOT_TOKEN --repo Bilgisayar-Kavramlari-Toplulugu/ai-skills
 ```
 
 - **Bypass Politikası Hatırlatması:** İlk kurulumda tek bakımcı kendi PR'larını ve Bot PR'larını merge edebilsin diye `protect-main` ruleset'inde `OrganizationAdmin` (`Pull requests only`) bypass'ı geçici olarak tutulur. **İkinci çekirdek bakımcı atandığında** `Settings → Rules → Rulesets → protect-main` üzerinden `OrganizationAdmin` bypass'ı tamamen kaldırılmalıdır (`.github/rulesets/protect-main.json` referansı ile uyumlu).

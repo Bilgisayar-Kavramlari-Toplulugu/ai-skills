@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Güvenlik Açığı / Gizli Yönlendirme Bildirimi
-    url: https://github.com/bkt-ai-community/bkt-ai-skills/security/advisories/new
+    url: https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/security/advisories/new
     about: Şüpheli beceri veya güvenlik açığı için herkese açık Issue yerine gizli bildirim açın.
   - name: Topluluk Tartışmaları ve Sorular (Discussions)
-    url: https://github.com/bkt-ai-community/bkt-ai-skills/discussions
+    url: https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/discussions
     about: Yeni kategori fikirleri, kurulum soruları ve genel tartışmalar için Discussions kullanın.

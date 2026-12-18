@@ -7,7 +7,7 @@ metadata:
   category: research-and-academic
   language: "tr"
   tags: "akademik,makale-ozeti,literatur,turkce"
-  author: "bkt-ai-community"
+  author: "Bilgisayar-Kavramlari-Toplulugu"
   version: "1.1.0"
   maturity: "community"
   status: "active"

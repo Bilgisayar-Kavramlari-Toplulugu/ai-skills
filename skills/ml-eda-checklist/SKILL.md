@@ -7,7 +7,7 @@ metadata:
   category: data-science
   language: "en"
   tags: "eda,tabular,data-quality,leakage"
-  author: "bkt-ai-community"
+  author: "Bilgisayar-Kavramlari-Toplulugu"
   version: "1.1.0"
   maturity: "community"
   status: "active"

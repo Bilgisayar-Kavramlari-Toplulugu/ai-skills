@@ -11,7 +11,7 @@ Python proje kurulumu (uv/ruff/pytest), Git/PR inceleme, dokümantasyon ve API.
 ## Hızlı Tekil Kurulum
 
 ```bash
-npx skills add bkt-ai-community/bkt-ai-skills --skill uv-ruff-pytest-starter
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill uv-ruff-pytest-starter
 ```
 
 ---

@@ -7,7 +7,7 @@ metadata:
   category: software-and-devtools
   language: "en"
   tags: "python,uv,ruff,pytest,scaffolding"
-  author: "bkt-ai-community"
+  author: "Bilgisayar-Kavramlari-Toplulugu"
   version: "1.0.0"
   maturity: "community"
   status: "active"

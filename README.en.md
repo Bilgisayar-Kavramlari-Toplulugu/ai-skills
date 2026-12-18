@@ -4,7 +4,7 @@ A community-written, verifiable, open-source library of Agent Skills (`SKILL.md`
 
 [Türkçe Ana Sayfa (`README.md`)](./README.md) · [Getting Started](./docs/GETTING_STARTED.md) · [Architecture](./docs/ARCHITECTURE.md) · [Roadmap](./docs/ROADMAP.md) · [Contributing](./CONTRIBUTING.md)
 
-[![CI](https://github.com/bkt-ai-community/bkt-ai-skills/actions/workflows/validate-pr.yml/badge.svg)](https://github.com/bkt-ai-community/bkt-ai-skills/actions/workflows/validate-pr.yml)
+[![CI](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/actions/workflows/validate-pr.yml/badge.svg)](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/actions/workflows/validate-pr.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-skills--ref-blue.svg)](https://agentskills.io)
 
@@ -14,7 +14,7 @@ A community-written, verifiable, open-source library of Agent Skills (`SKILL.md`
 
 AI coding agents such as Claude Code, Cursor, Codex CLI, Gemini CLI, and Antigravity are general-purpose. On specific jobs (leak-free model benchmarking, RAG evaluation, paper summarization) they repeat the same mistakes. A skill is a small Markdown package that tells the agent how to do that job: steps, decision rules, and output format.
 
-`bkt-ai-skills`, maintained by Bilgisayar Kavramları Topluluğu Yapay Zeka Grubu (`bkt-ai-community`), collects these packages in one place, validates them against standards, and makes them installable with one command.
+`bkt-ai-skills`, maintained by Bilgisayar Kavramları Topluluğu Yapay Zeka Grubu (`Bilgisayar-Kavramlari-Toplulugu`), collects these packages in one place, validates them against standards, and makes them installable with one command.
 
 Principles: quality over quantity (every installed skill consumes agent context), verifiability (standards, quality, and security checks plus explicit maturity levels), and community ownership (skills are written by volunteers; maintainers curate and run the infrastructure).
 
@@ -24,16 +24,16 @@ Principles: quality over quantity (every installed skill consumes agent context)
 
 ```bash
 # List all available skills
-npx skills add bkt-ai-community/bkt-ai-skills --list
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --list
 
 # Install a specific skill
-npx skills add bkt-ai-community/bkt-ai-skills --skill ml-eda-checklist
+npx skills add Bilgisayar-Kavramlari-Toplulugu/ai-skills --skill ml-eda-checklist
 ```
 
 Claude Code marketplace bundles:
 
 ```text
-/plugin marketplace add bkt-ai-community/bkt-ai-skills
+/plugin marketplace add Bilgisayar-Kavramlari-Toplulugu/ai-skills
 ```
 
 For production use, pin a release tag (for example `--branch v0.2.0`) instead of `main`.
@@ -86,7 +86,7 @@ Details: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
 
 You do not need to write code: a good skill is mostly a well-written Markdown file. Empty categories are waiting for volunteers.
 
-1. Open a [Skill Proposal Issue](https://github.com/bkt-ai-community/bkt-ai-skills/issues/new?template=skill-proposal.yml) or pick a [`good-first-skill`](https://github.com/bkt-ai-community/bkt-ai-skills/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-skill) issue. Small fixes can go straight to a PR.
+1. Open a [Skill Proposal Issue](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/issues/new?template=skill-proposal.yml) or pick a [`good-first-skill`](https://github.com/Bilgisayar-Kavramlari-Toplulugu/ai-skills/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-skill) issue. Small fixes can go straight to a PR.
 2. Wait for a maintainer to confirm scope and add the `approved-for-pr` label.
 3. Fork, then copy `template/skill-template/` to `skills/<skill-name>/`.
 4. Fill in the four required sections (`When to Use`, `Workflow`, `Output Format`, `Example Test Prompts`) and add `evals/<skill-name>/cases.yaml` (at least 2 trigger and 1 non-trigger case).
