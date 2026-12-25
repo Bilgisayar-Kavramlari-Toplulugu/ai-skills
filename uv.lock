@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
@@ -274,7 +274,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cisco-ai-skill-scanner", marker = "extra == 'security'", specifier = "==2.3.3" },
+    { name = "cisco-ai-skill-scanner", marker = "extra == 'security'", specifier = "==2.3.4" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
 provides-extras = ["security"]
@@ -328,7 +328,7 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "(python_full_version < '3.15' and implementation_name != 'PyPy') or (implementation_name != 'PyPy' and platform_python_implementation != 'PyPy')" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
@@ -570,7 +570,7 @@ wheels = [
 
 [[package]]
 name = "cisco-ai-skill-scanner"
-version = "2.3.3"
+version = "2.3.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anthropic" },
@@ -598,13 +598,13 @@ dependencies = [
     { name = "uvicorn", extra = ["standard"] },
     { name = "yara-x" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/13/6a/2ccf46eca6b32850110294f47d61d4e42839447eeeaf063bec65223e32ad/cisco_ai_skill_scanner-2.3.3.tar.gz", hash = "sha256:928fa81f77c46f10d58160d2126e95aa2a6ed1797190e2bce3cd0eb1eb971b5a", size = 1265755, upload-time = "2026-12-03T10:10:14.031Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3e/99/501eef40861e9eb62cf7daba08d7a51390c5fbb3040033fd4ec6049e40f1/cisco_ai_skill_scanner-2.3.4.tar.gz", hash = "sha256:f4a216ab4776be163bfad9ca33990ac3bf0e86741a0bed619028c605b72d0d12", size = 1271980, upload-time = "2026-12-21T07:50:06.338Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d9/7d/d29413047346e0fc110daab4ce0964e830fe051bd0065590035e6089b0f3/cisco_ai_skill_scanner-2.3.3-cp311.cp312.cp313.cp314-none-macosx_13_0_arm64.whl", hash = "sha256:5c9b34907a13f9f9f874a0237fc702d3ce102e8c34d3a73722aa29c0119153d5", size = 4942624, upload-time = "2026-12-03T10:10:05.48Z" },
-    { url = "https://files.pythonhosted.org/packages/49/23/e8e6c8b17407abb3d242903443d73e1ae90c5df8648f5b6f396bc9248133/cisco_ai_skill_scanner-2.3.3-cp311.cp312.cp313.cp314-none-macosx_13_0_x86_64.whl", hash = "sha256:e2adc2e23fb8230c0467dcbf57bc1599c2f7af097e987ba41b37a56b56187799", size = 5255776, upload-time = "2026-12-03T10:10:07.445Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/cc/4aa797f04d569f70a6dda55d931ae09be3df24c98b786260c4a6a7aea922/cisco_ai_skill_scanner-2.3.3-cp311.cp312.cp313.cp314-none-manylinux_2_17_aarch64.whl", hash = "sha256:0ce3aaf89e31684feadb6f87322565ab7476b80ea29f4ba5bf9bca06ab6049b8", size = 4800234, upload-time = "2026-12-03T10:10:09.127Z" },
-    { url = "https://files.pythonhosted.org/packages/3a/7d/838fc81349206b34ff2c8a83498a6b74e181f153729e5bd2173301f5afe5/cisco_ai_skill_scanner-2.3.3-cp311.cp312.cp313.cp314-none-manylinux_2_17_x86_64.whl", hash = "sha256:b4941d549e0dcbebdce5d5913a785aac356f9a1de3004207a19409c3fe1b5db0", size = 5197531, upload-time = "2026-12-03T10:10:10.731Z" },
-    { url = "https://files.pythonhosted.org/packages/73/c7/0d8b00c6760789c50c73b9b5c6c9ade96c82d2e077b4fc43383f133cc693/cisco_ai_skill_scanner-2.3.3-cp311.cp312.cp313.cp314-none-win_amd64.whl", hash = "sha256:592e25ca7e6a9dc85e25b1ebe3c51842d7ee9a7a3c657bdc4fac915885f41a67", size = 5303412, upload-time = "2026-12-03T10:10:12.637Z" },
+    { url = "https://files.pythonhosted.org/packages/a1/cf/e60eae7983b796dee4d2308edd095901a448f38bee83ce5881077372aa40/cisco_ai_skill_scanner-2.3.4-cp311.cp312.cp313.cp314-none-macosx_13_0_arm64.whl", hash = "sha256:ee61f7ab5971bea7d37e37d9321bfcb2439b519bbd702fe119f98083e5a1b77f", size = 4948149, upload-time = "2026-12-21T07:49:55.685Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/30/ebc884a0d2eae980747bd68f08114f07c5ac35c77e038d331709b8870bac/cisco_ai_skill_scanner-2.3.4-cp311.cp312.cp313.cp314-none-macosx_13_0_x86_64.whl", hash = "sha256:12ee84dabb74e232a2d61b9cffd61eaf6badc4f8e01c219087dcd3b1730bdf42", size = 5261302, upload-time = "2026-12-21T07:49:58.249Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/a3/c53d83134bf5f4833c9f2c26b329dca4fc845d3f18345c7757a8b016ab46/cisco_ai_skill_scanner-2.3.4-cp311.cp312.cp313.cp314-none-manylinux_2_17_aarch64.whl", hash = "sha256:d74af7a4b726b4253626aba495e076a8470f976dd87920a904b1381e9b616725", size = 4805758, upload-time = "2026-12-21T07:49:59.832Z" },
+    { url = "https://files.pythonhosted.org/packages/92/3d/2bf1b469fee1ef5db6620f89499ec767d816ee9dde6836173ce4a6bf03e6/cisco_ai_skill_scanner-2.3.4-cp311.cp312.cp313.cp314-none-manylinux_2_17_x86_64.whl", hash = "sha256:9739d368fe5b4edd7baabc24d92568ae084502a3eeae17e3a20a947fd6818a37", size = 5203051, upload-time = "2026-12-21T07:50:02.077Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/05/93f287fccd95e5f4038ab95790a1cc9031ebb7ee1fd1c5f9887437b9b466/cisco_ai_skill_scanner-2.3.4-cp311.cp312.cp313.cp314-none-win_amd64.whl", hash = "sha256:f6254a4ff3a11125a7e45ce91ddcadaaa38532d7366ebacbd9fb3916ecb87f23", size = 5309198, upload-time = "2026-12-21T07:50:04.496Z" },
 ]
 
 [[package]]
@@ -1016,8 +1016,8 @@ name = "httpcore2"
 version = "2.18.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "python_full_version != '3.12.*' or sys_platform != 'emscripten'" },
-    { name = "truststore", marker = "python_full_version != '3.12.*' or sys_platform != 'emscripten'" },
+    { name = "h11" },
+    { name = "truststore" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz", hash = "sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e", size = 72736, upload-time = "2026-12-07T12:51:55.224Z" }
 wheels = [
@@ -1967,7 +1967,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorclass" },
     { name = "easygui" },
-    { name = "msoffcrypto-tool", marker = "(platform_python_implementation != 'PyPy' and sys_platform == 'darwin') or (platform_python_implementation != 'PyPy' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "msoffcrypto-tool", marker = "platform_python_implementation != 'PyPy' or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "olefile" },
     { name = "pcodedmp" },
     { name = "pyparsing" },
